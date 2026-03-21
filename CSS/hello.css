@@ -1,0 +1,20 @@
+.loginButton {
+    background-color: blue;
+    color: aqua;
+    border: none;
+    padding: 15px 30px;
+    font-size: 2em;
+    cursor: pointer;
+    display: block;
+    margin: 100px auto 0 auto; /* margin-top: 100px, centered horizontally */
+}
+
+.loginInput {
+    background-color: blue; 
+    color: white;
+    display: block;
+    padding: 15px 30px;
+    font-size: 2em;
+    margin: 50px auto 0 auto; /* margin-top: 50px, centered horizontally */
+    border-radius: 5px;
+}
