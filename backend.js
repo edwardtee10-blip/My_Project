@@ -11,12 +11,12 @@ require('dotenv').config();
 app.use(cors());
 app.use(express.json());
 
+console.log('hello')
 app.post('/login', async(req, res) => {
     console.log(req.body); 
     const hashedPassword = await bcrypt.hash(req.body.password, 12);
 
     await run(hashedPassword, req.body.userName, res);
-    res.send('Received!');
 });
 
 app.listen(port, () => {
@@ -25,7 +25,7 @@ app.listen(port, () => {
 
 const uri = process.env.MONGODB_URI; 
 const client = new MongoClient(uri);
-
+    
 async function run(password, username, res) {
     try {
         await client.connect();
@@ -38,21 +38,12 @@ async function run(password, username, res) {
             Username: username
         };
 
-        try {
-            const result = users.insertOne(newUser);
-            res.status(201).send('Succesfully store data!')
-        } catch (error) {
-            console.error("Failed to save user:", error);
-            res.status(500).send("Database error occurred.");
-        }
+        const result = await users.insertOne(newUser);
+        console.log(result);
+        res.status(201).send('Successfully stored data!');
 
-    } catch (err) {
+    } catch (err) { // only one catch
         console.error("Database error:", err);
-    } finally {
-
-    }
+        res.status(500).send("Database error occurred.");
+    } 
 }
-
-const data = new Promise((resolve, reject) => {
-
-});
